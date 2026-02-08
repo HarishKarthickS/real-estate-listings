@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f3f5f8;
+  --foreground: #0f1c2e;
+  --muted: #5b6775;
+  --line: #dfe3ea;
+  --card: #ffffff;
+  --accent: #006aff;
+  --accent-hover: #0056d6;
+  --accent-soft: #e8f1ff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-card: var(--card);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: var(--font-manrope);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-manrope), "Segoe UI", sans-serif;
+}
+
+::selection {
+  background: #cfe0ff;
+}
