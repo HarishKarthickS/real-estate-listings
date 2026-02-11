@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
+import { SiteFooter, SiteHeader } from "@/ui/SiteChrome";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -17,8 +18,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${manrope.variable} h-full`}>
-      <body className="min-h-full bg-background font-sans text-foreground antialiased">
+      <body className="flex min-h-full flex-col bg-background font-sans text-foreground antialiased">
+        <SiteHeader />
         {children}
+        <SiteFooter />
       </body>
     </html>
   );
