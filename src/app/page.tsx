@@ -1,4 +1,3 @@
-import Link from "next/link";
 import {
   EMPTY_FILTERS,
   parsePositiveInt,
@@ -6,10 +5,14 @@ import {
   type ListingFilters,
 } from "@/domain/filters";
 import { parseSort } from "@/domain/sort";
-import { listAreaChips, searchListings } from "@/data/listings-repository";
-import { formatInr } from "@/domain/listing";
+import {
+  listAreaChips,
+  searchListings,
+} from "@/data/listings-repository";
 import { SearchFilters } from "@/ui/SearchFilters";
+import { ListingResults } from "@/ui/ListingResults";
 import { EmptyState } from "@/ui/EmptyState";
+import { CompareBar } from "@/ui/CompareBar";
 
 type Search = {
   q?: string;
@@ -54,6 +57,7 @@ export default async function Home({
         <h1 className="text-2xl font-extrabold tracking-tight">Homes for sale</h1>
         <p className="mt-1 text-sm text-muted">
           Filter by neighborhood, price, beds, baths, type, and square footage.
+          Area chips stand in for a map.
         </p>
       </div>
       <SearchFilters
@@ -63,26 +67,19 @@ export default async function Home({
         areas={areas}
         resultCount={listings.length}
       />
-      <div className="mt-6">
+      <div className="mt-6 pb-20">
         {listings.length === 0 ? (
           <EmptyState
             title="No homes match these filters"
-            body="Clear a filter, pick another area chip, or search a different neighborhood."
+            body="Clear a filter, pick another area chip, or search a different neighborhood. Seed inventory covers Bengaluru, Chennai, and Mumbai."
             href="/"
             hrefLabel="Clear filters"
           />
         ) : (
-          <ul className="divide-y divide-line rounded-xl border border-line bg-card">
-            {listings.map((listing) => (
-              <li key={listing.id} className="px-4 py-3 text-sm">
-                <span className="font-semibold">{formatInr(listing.price)}</span>
-                <span className="text-muted"> · {listing.area}</span>
-                <p>{listing.address}</p>
-              </li>
-            ))}
-          </ul>
+          <ListingResults listings={listings} view={view} />
         )}
       </div>
+      <CompareBar />
     </main>
   );
 }
