@@ -1,6 +1,6 @@
 # Lotline
 
-Local **homes-for-sale** browser for Bengaluru, Chennai, and Mumbai. Zillow-style search and cards, not a hotel booking flow. Inventory is seeded; saves, compare, and inquiries stay in `localStorage`.
+Local **homes-for-sale** browser for Bengaluru, Chennai, and Mumbai. Inventory is seeded; saved homes, comparisons, and inquiry confirmations stay in `localStorage`.
 
 ## Run
 
